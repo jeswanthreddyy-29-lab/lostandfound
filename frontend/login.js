@@ -23,14 +23,21 @@ loginForm.addEventListener("submit", async function(event) {
             throw new Error(result.message || "Login failed");
         }
 
+        // Save login details
         localStorage.setItem("token", result.token);
         localStorage.setItem("user", JSON.stringify(result.user));
 
         message.textContent = "Login successful!";
+        message.style.color = "green";
 
         alert("Welcome " + result.user.name + "!");
 
-        window.location.href = "index.html";
+        // Redirect based on user role
+        if (result.user.role === "admin") {
+            window.location.href = "admin.html";
+        } else {
+            window.location.href = "index.html";
+        }
 
     } catch (error) {
         message.textContent = error.message;
