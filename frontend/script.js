@@ -134,9 +134,6 @@ function updateNavigation() {
         reportLink.href = "report.html";
         reportLink.textContent = "Report Item";
 
-        const welcome = document.createElement("span");
-        welcome.textContent = "Hi, " + user.name;
-
         const logoutLink = document.createElement("a");
         logoutLink.href = "#";
         logoutLink.textContent = "Logout";
@@ -156,7 +153,6 @@ function updateNavigation() {
             homeLink,
             itemsLink,
             reportLink,
-            welcome,
             logoutLink
         );
     }
