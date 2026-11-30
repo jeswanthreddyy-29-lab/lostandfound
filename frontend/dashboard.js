@@ -1,10 +1,22 @@
 
 const token = localStorage.getItem("token");
-const user = JSON.parse(localStorage.getItem("user"));
+
+let user = null;
+
+// Safely read logged-in user details
+try {
+    user = JSON.parse(localStorage.getItem("user"));
+} catch (error) {
+    console.error("Invalid user session:", error);
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
+}
 
 if (!token || !user) {
     alert("Please login first!");
     window.location.href = "login.html";
+} else if (user.role === "admin") {
+    window.location.href = "admin.html";
 } else {
     document.getElementById("studentName").textContent =
         "Name: " + user.name;
@@ -16,6 +28,7 @@ if (!token || !user) {
         "Role: " + user.role;
 }
 
+// Logout
 document.getElementById("logoutBtn").addEventListener("click", function(event) {
     event.preventDefault();
 
