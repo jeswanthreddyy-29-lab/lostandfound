@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | CampusFind</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .dashboard-section {
+            margin: 25px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .dashboard-card {
+            padding: 15px;
+            margin: 12px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .dashboard-card h4 {
+            margin-top: 0;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .empty-message {
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h1>Campus<span>Find</span></h1>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="report.html">Report Item</a>
+                <a href="#" id="logoutBtn">Logout</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="report-section">
+
+        <h2>Student Dashboard</h2>
+        <p>Welcome to your CampusFind account!</p>
+
+        <div class="dashboard-section" id="profile">
+            <h3>Student Profile</h3>
+            <p id="studentName"></p>
+            <p id="studentEmail"></p>
+            <p id="studentRole"></p>
+        </div>
+
+        <div class="dashboard-section">
+            <h3>My Reported Items</h3>
+            <div id="myItems">
+                Loading your items...
+            </div>
+        </div>
+
+        <div class="dashboard-section">
+            <h3>My Submitted Claims</h3>
+            <div id="myClaims">
+                Loading your claims...
+            </div>
+        </div>
+
+        <div class="dashboard-section">
+            <h3>Quick Actions</h3>
+
+            <button class="submit-btn"
+                onclick="window.location.href='report.html'">
+                Report Lost or Found Item
+            </button>
+
+            <button class="submit-btn"
+                onclick="window.location.href='index.html'">
+                Browse Items
+            </button>
+        </div>
+
+    </section>
+
+    <script src="dashboard.js"></script>
+
+</body>
+</html>
