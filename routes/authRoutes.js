@@ -25,8 +25,10 @@ router.post("/register", async (req, res) => {
       });
     }
 
+    const normalizedEmail = email.toLowerCase().trim();
+
     const existingUser = await User.findOne({
-      email: email.toLowerCase()
+      email: normalizedEmail
     });
 
     if (existingUser) {
@@ -38,8 +40,8 @@ router.post("/register", async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const user = await User.create({
-      name,
-      email,
+      name: name.trim(),
+      email: normalizedEmail,
       password: hashedPassword
     });
 
@@ -60,7 +62,7 @@ router.post("/register", async (req, res) => {
   }
 });
 
-// STUDENT LOGIN
+// STUDENT AND ADMIN LOGIN
 router.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -71,8 +73,10 @@ router.post("/login", async (req, res) => {
       });
     }
 
+    const normalizedEmail = email.toLowerCase().trim();
+
     const user = await User.findOne({
-      email: email.toLowerCase()
+      email: normalizedEmail
     });
 
     if (!user) {
@@ -92,9 +96,11 @@ router.post("/login", async (req, res) => {
       });
     }
 
+    // Generate JWT token with user ID, email and role
     const token = jwt.sign(
       {
         id: user._id,
+        email: user.email,
         role: user.role
       },
       process.env.JWT_SECRET,

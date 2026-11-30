@@ -57,6 +57,24 @@ router.post("/", async (req, res) => {
   }
 });
 
+// GET: Student's own claims
+router.get("/my-claims", verifyToken, async (req, res) => {
+  try {
+    const claims = await Claim.find({
+      email: req.user.email
+    })
+      .populate("itemId")
+      .sort({ createdAt: -1 });
+
+    res.status(200).json(claims);
+
+  } catch (error) {
+    res.status(500).json({
+      message: error.message
+    });
+  }
+});
+
 // GET: View all claims (Admin only)
 router.get("/", verifyToken, verifyAdmin, async (req, res) => {
   try {
